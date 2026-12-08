@@ -2,7 +2,9 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'" />
   <title>EasyLoc · Gestion locative et patrimoine immobilier</title>
   <meta name="description" content="EasyLoc suit vos biens locatifs : loyers, charges, prêt, rendement, fiscalité LMNP et estimation de revente d'après les ventes voisines (DVF)." />
   <link rel="canonical" href="https://easyloc-immo.eu/" />
@@ -11,17 +13,17 @@
   <meta property="og:description" content="Loyers, charges, prêt, rendement, fiscalité et estimation de revente de vos biens locatifs, au même endroit." />
   <meta property="og:url" content="https://easyloc-immo.eu/" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" />
   <script>
     // Thème appliqué avant le premier rendu (choix gardé dans le navigateur, sombre par défaut).
     try { document.documentElement.dataset.theme = localStorage.getItem("easyloc.theme") || "dark"; } catch { document.documentElement.dataset.theme = "dark"; }
+    try { document.documentElement.dataset.layout = localStorage.getItem("easyloc.layout") || "classic"; } catch { document.documentElement.dataset.layout = "classic"; }
     // Dans le lecteur de Central (iframe), le coin haut droit porte le bouton « Revenir à Central » : on lui laisse la place.
     if (window.top !== window.self) document.documentElement.dataset.embedded = "1";
+    // Servi par Central : le bouton « Revenir à Central » (script fourni par Central, absent du site en ligne).
+    if (location.pathname.startsWith("/software-lab/")) { const s = document.createElement("script"); s.src = "/retour-central.js"; s.dataset.gameId = "easyloc"; s.defer = true; document.head.appendChild(s); }
   </script>
-  <script type="module" crossorigin src="/assets/index-DViNMvws.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-D8Zh4uaq.css">
+  <script type="module" crossorigin src="/assets/index-Ha2OzYKe.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-ndF2eVZF.css">
 </head>
 <body>
   <div id="root"></div>
